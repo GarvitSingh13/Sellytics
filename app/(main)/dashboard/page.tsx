@@ -15,16 +15,28 @@ export default async function DashboardPage() {
 
   if (!user) redirect('/auth/login');
 
-  const [{ data: calculations }, { data: products }] = await Promise.all([
-    supabase
-      .from('calculations')
-      .select('*, products(id, name)')
-      .order('created_at', { ascending: false }),
-    supabase.from('products').select('*').order('created_at', { ascending: false }),
-  ]);
+  let c: Calculation[] = [];
+  let p: Product[] = [];
 
-  const c = (calculations as Calculation[]) ?? [];
-  const p = (products as Product[]) ?? [];
+  try {
+    const [{ data: calculations, error: calcErr }, { data: products, error: prodErr }] = await Promise.all([
+      supabase
+        .from('calculations')
+        .select('*, products(id, name)')
+        .order('created_at', { ascending: false }),
+      supabase.from('products').select('*').order('created_at', { ascending: false }),
+    ]);
+
+    if (calcErr) console.error('[Dashboard] Calculations fetch error:', calcErr.message);
+    if (prodErr) console.error('[Dashboard] Products fetch error:', prodErr.message);
+
+    c = (calculations as Calculation[]) ?? [];
+    p = (products as Product[]) ?? [];
+  } catch (err) {
+    console.error('[Dashboard] Failed to load data:', err);
+    // Graceful degradation: render with empty data (will show empty state)
+  }
+
   const isDemoMode = c.length === 0 && p.length === 0;
   const insights = generateInsights(c);
 

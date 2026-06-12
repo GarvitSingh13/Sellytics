@@ -279,7 +279,7 @@ export default function DemoDashboard() {
 
           {/* Smart Insights */}
           <h2 id="smart-insights" style={{ fontSize: 15, fontWeight: 700, marginBottom: 16, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: 1, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Zap size={16} color="var(--accent)" /> Smart AI Insights
+            <Zap size={16} color="var(--accent)" /> Business Intelligence
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginBottom: 32 }}>
             {insights.map((insight, i) => {
@@ -342,7 +342,6 @@ export default function DemoDashboard() {
                         key={idx}
                         fill={e.profit >= 0 ? 'var(--accent)' : 'var(--danger)'}
                         fillOpacity={0.88}
-                        radius={e.profit >= 0 ? [4, 4, 0, 0] : [0, 0, 4, 4]}
                       />
                     ))}
                   </Bar>
@@ -519,7 +518,7 @@ export default function DemoDashboard() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#a855f7', boxShadow: '0 0 10px #a855f7', display: 'inline-block' }} />
-                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: 0.5 }}>Live AI Insights Engine</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: 0.5 }}>Live Insights Engine</span>
               </div>
               {liveInsights.length === 0 ? (
                 <div className="glass-card" style={{ padding: 24, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
@@ -546,7 +545,7 @@ export default function DemoDashboard() {
           <div id="cta-section" style={{ textAlign: 'center', padding: '52px 48px', borderRadius: 24, background: 'linear-gradient(145deg, rgba(124,58,237,0.1), rgba(10,10,15,0.8))', border: '1px solid rgba(124,58,237,0.2)' }}>
             <h2 style={{ fontSize: 26, fontWeight: 800, marginBottom: 12 }}>Start tracking your real business today.</h2>
             <p style={{ fontSize: 15, color: 'var(--text-secondary)', marginBottom: 28, maxWidth: 480, margin: '0 auto 28px' }}>
-              Sign up free and get instant access to your own profit dashboard, AI insights, and product tracker.
+              Sign up free and get instant access to your own profit dashboard, intelligent insights, and product tracker.
             </p>
             <Link href="/auth/signup">
               <button className="btn-primary" style={{ padding: '14px 40px', fontSize: 16 }}>
@@ -570,7 +569,7 @@ export default function DemoDashboard() {
             </div>
             <h3 style={{ fontSize: 22, fontWeight: 800, marginBottom: 10 }}>Save your calculation</h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.6, marginBottom: 28 }}>
-              Create a free Sellytics account to save this calculation, access your profit history, and unlock your full AI-powered business dashboard.
+              Create a free Sellytics account to save this calculation, access your profit history, and unlock your full business intelligence dashboard.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <Link href="/auth/signup" style={{ display: 'block' }}>

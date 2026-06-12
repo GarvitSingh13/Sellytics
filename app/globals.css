@@ -511,3 +511,113 @@ select.input {
   border-radius: 10px !important;
   font-size: 13px !important;
 }
+
+/* ── Mobile Responsive ──────────────────────────────────────────────────── */
+
+/* Sidebar overlay backdrop */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 29;
+  animation: fadeIn 0.2s ease;
+}
+
+.sidebar-backdrop.active {
+  display: block;
+}
+
+/* Hamburger button */
+.hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.hamburger-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  /* Show hamburger on mobile */
+  .hamburger-btn {
+    display: flex;
+  }
+
+  /* Sidebar: slide-in overlay instead of fixed */
+  .sidebar-desktop {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 31 !important;
+  }
+
+  .sidebar-desktop.sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Main content: full width on mobile */
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  /* Reduce page padding */
+  .page-enter {
+    padding: 20px 16px !important;
+  }
+
+  /* Topbar adjustments */
+  .topbar-email-display {
+    display: none;
+  }
+
+  .topbar-header {
+    padding: 0 16px !important;
+  }
+
+  /* Landing page adjustments */
+  .landing-nav {
+    padding: 16px 20px !important;
+  }
+
+  .landing-hero {
+    padding: 72px 20px 56px !important;
+  }
+
+  .landing-section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .landing-stats {
+    gap: 32px !important;
+    padding: 32px 20px !important;
+  }
+
+  .landing-footer {
+    padding: 20px !important;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Pricing cards: remove scale on mobile to prevent overflow */
+  .pricing-featured {
+    transform: none !important;
+  }
+
+  /* Charts grid: single column */
+  .charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

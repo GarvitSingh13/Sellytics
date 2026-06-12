@@ -39,7 +39,8 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  const protectedRoutes = ['/dashboard', '/products', '/calculator'];
+  // All routes that require authentication
+  const protectedRoutes = ['/dashboard', '/products', '/calculator', '/history', '/pricing'];
   const isProtected = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
@@ -47,6 +48,8 @@ export async function proxy(request: NextRequest) {
   if (isProtected && !user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/auth/login';
+    // Preserve intended destination so we can redirect back after login
+    loginUrl.searchParams.set('redirect', pathname);
     return NextResponse.redirect(loginUrl);
   }
 

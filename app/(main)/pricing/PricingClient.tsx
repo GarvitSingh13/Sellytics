@@ -37,7 +37,7 @@ export default function PricingClient() {
           <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, borderTop: '1px solid var(--border)', paddingTop: 28, flex: 1, listStyle: 'none', paddingLeft: 0, margin: 0 }}>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Up to 5 tracked products</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Standard Dashboard</li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: 'var(--text-muted)' }}><X size={16} color="var(--text-muted)" /> Basic AI Insights</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: 'var(--text-muted)' }}><X size={16} color="var(--text-muted)" /> Basic Insights</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: 'var(--text-muted)' }}><X size={16} color="var(--text-muted)" /> No Trend Tracking</li>
           </ul>
 
@@ -47,7 +47,7 @@ export default function PricingClient() {
         </div>
 
         {/* Starter Tier (NEW - Highlighted) */}
-        <div className="glass-card" style={{ padding: 32, textAlign: 'left', display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, rgba(124,58,237,0.1) 0%, rgba(10,10,15,0.8) 100%)', border: '1px solid rgba(124,58,237,0.4)', position: 'relative', transform: 'scale(1.05)', zIndex: 10, boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
+        <div className="glass-card pricing-featured" style={{ padding: 32, textAlign: 'left', display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg, rgba(124,58,237,0.1) 0%, rgba(10,10,15,0.8) 100%)', border: '1px solid rgba(124,58,237,0.4)', position: 'relative', transform: 'scale(1.05)', zIndex: 10, boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
           
           <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: 'var(--accent)', color: '#fff', fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', padding: '6px 16px', borderRadius: 20, boxShadow: '0 4px 12px rgba(124,58,237,0.4)', whiteSpace: 'nowrap' }}>
             Most Popular
@@ -66,7 +66,7 @@ export default function PricingClient() {
           <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, borderTop: '1px solid rgba(124,58,237,0.2)', paddingTop: 28, flex: 1, listStyle: 'none', paddingLeft: 0, margin: 0 }}>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Up to 25 tracked products</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Full Dashboard Access</li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Smart AI Insights</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Intelligent Insights</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Trend Tracking</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14, color: '#fff' }}><Check size={16} color="var(--success)" /> Basic Email Alerts</li>
           </ul>
@@ -90,7 +90,7 @@ export default function PricingClient() {
 
           <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, borderTop: '1px solid var(--border)', paddingTop: 28, flex: 1, listStyle: 'none', paddingLeft: 0, margin: 0 }}>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Unlimited Products</li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Advanced AI Engine</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Advanced Analytics Engine</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Advanced Trend Detection</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> Priority Alerts</li>
             <li style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}><Check size={16} color="var(--success)" /> CSV Data Exports</li>

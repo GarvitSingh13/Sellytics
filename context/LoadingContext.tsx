@@ -60,11 +60,11 @@ export function LoadingProvider({ children }: { children: React.ReactNode }) {
 
     if (minTimerRef.current) clearTimeout(minTimerRef.current);
 
-    // Minimum 5-second display
+    // Minimum 2-second display (fast but smooth)
     minTimerRef.current = setTimeout(() => {
       minDoneRef.current = true;
       if (actionDoneRef.current) closeNow();
-    }, 5000);
+    }, 2000);
   }, [closeNow]);
 
   const hideLoading = useCallback(() => {

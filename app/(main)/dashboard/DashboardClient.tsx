@@ -288,13 +288,13 @@ export default function DashboardClient({ calculations: realCalcs, products: rea
 
       {/* ── Phase X: Smart AI Insights Engine ───────────────────────────────── */}
       <h2 id="smart-insights" style={{ fontSize: 16, fontWeight: 700, marginBottom: 16, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8, scrollMarginTop: 80 }}>
-        <Zap size={18} color="var(--accent)" /> Smart Business Intelligence
+        <Zap size={18} color="var(--accent)" /> Business Intelligence
       </h2>
 
       {insights.length === 0 ? (
         <div style={{ padding: '32px', textAlign: 'center', background: 'rgba(255,255,255,0.02)', borderRadius: 12, border: '1px dashed var(--border)', marginBottom: 32 }}>
           <Info size={24} color="var(--text-muted)" style={{ margin: '0 auto 12px' }} />
-          <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Start adding products and calculation history to unlock automated AI insights.</p>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>Start adding products and calculation history to unlock automated intelligent insights.</p>
         </div>
       ) : (
         <div
@@ -399,7 +399,6 @@ export default function DashboardClient({ calculations: realCalcs, products: rea
                 strokeDasharray="4 4"
                 stroke="rgba(124,58,237,0.12)"
                 vertical={false}
-                background={false}
               />
               <XAxis
                 dataKey="date"
@@ -439,6 +438,7 @@ export default function DashboardClient({ calculations: realCalcs, products: rea
       {/* ── Phase 6: Product Comparison + Category Distribution ─────────── */}
       {(barData.length > 0 || categoryData.length > 0) && (
         <div
+          className="charts-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: barData.length > 0 && categoryData.length > 0
@@ -529,7 +529,7 @@ export default function DashboardClient({ calculations: realCalcs, products: rea
                   </Pie>
                   <Tooltip
                     contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hover)', borderRadius: 10, color: 'var(--text-primary)', fontSize: 13 }}
-                    formatter={(value: number, name: string) => [`${value} product${value !== 1 ? 's' : ''}`, name]}
+                    formatter={(value, name) => [`${value} product${Number(value) !== 1 ? 's' : ''}`, String(name)]}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -608,11 +608,58 @@ export default function DashboardClient({ calculations: realCalcs, products: rea
       {/* ── Empty state ──────────────────────────────────────────────────── */}
       {calculations.length === 0 && products.length === 0 && (
         <div className="glass-card" style={{ padding: 48, textAlign: 'center', border: '1px dashed var(--border)' }}>
-          <TrendingUp size={48} style={{ color: 'var(--text-muted)', marginBottom: 16 }} />
-          <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Your dashboard is empty</h3>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>
-            Add your first product and run the profit calculator to start seeing insights.
+          <TrendingUp size={48} style={{ color: 'var(--accent)', marginBottom: 16, opacity: 0.6 }} />
+          <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 8 }}>Welcome to Sellytics</h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginBottom: 32, maxWidth: 400, margin: '0 auto 32px' }}>
+            Let&apos;s get you set up. Follow these three steps to start seeing intelligent insights about your business.
           </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 400, margin: '0 auto', textAlign: 'left' }}>
+            {[
+              { step: '1', label: 'Import your sales data', desc: 'Upload a CSV export from your store', href: '#import-section', icon: '📦' },
+              { step: '2', label: 'Review Today\'s Priorities', desc: 'See what actions will improve profit', href: '/dashboard', icon: '🎯' },
+              { step: '3', label: 'Optimize your margins', desc: 'Use the calculator to find hidden profit', href: '/calculator', icon: '💰' },
+            ].map((s) => (
+              <a
+                key={s.step}
+                href={s.href}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 16,
+                  padding: '16px 20px',
+                  borderRadius: 12,
+                  background: 'var(--bg-secondary)',
+                  border: '1px solid var(--border)',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 10,
+                    background: 'rgba(124,58,237,0.12)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 20,
+                    flexShrink: 0,
+                  }}
+                >
+                  {s.icon}
+                </div>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 2 }}>
+                    Step {s.step}: {s.label}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{s.desc}</div>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </div>

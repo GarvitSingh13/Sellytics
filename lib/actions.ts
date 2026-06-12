@@ -43,7 +43,7 @@ export function generateDailyActions(
   if (calculations.length === 0) return [];
 
   const actions: ActionItem[] = [];
-  const todayMs = normalizeDay(Date.now());
+  const todayMs = normalizeDay(new Date());
   const yesterdayMs = todayMs - 86_400_000;
 
   // ── Sort calcs by time descending (most recent first) ────────────────────

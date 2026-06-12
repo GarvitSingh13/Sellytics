@@ -15,6 +15,7 @@ export default function LandingPage() {
     <main style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
       {/* Navbar */}
       <nav
+        className="landing-nav"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -62,6 +63,7 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section
+        className="landing-hero"
         style={{
           textAlign: 'center',
           padding: '110px 24px 80px',
@@ -156,10 +158,10 @@ export default function LandingPage() {
             letterSpacing: 0.5
           }}
         >
-          <span>✦ Trusted by 1,000+ sellers</span>
+          <span>✦ Built for e-commerce sellers</span>
           <span>✦ No credit card required</span>
           <span>✦ 100% private data</span>
-          <span>✦ Built for e-commerce sellers</span>
+          <span>✦ Start free in under 60 seconds</span>
         </div>
       </section>
 
@@ -224,7 +226,7 @@ export default function LandingPage() {
            {[
              { step: '1', title: 'Add your product data', desc: 'Input your product costs and selling price safely.', icon: '📦' },
              { step: '2', title: 'Track profit automatically', desc: 'Instantly see real profit after shipping, ads, and fees.', icon: '⚙️' },
-             { step: '3', title: 'Get smart AI insights', desc: 'Get AI-powered suggestions to grow margins seamlessly.', icon: '🧠' }
+             { step: '3', title: 'Get intelligent insights', desc: 'Get data-driven suggestions to grow margins seamlessly.', icon: '🧠' }
            ].map((s) => (
              <div key={s.step} style={{ textAlign: 'center', padding: '0 16px' }}>
                <div style={{ fontSize: 40, marginBottom: 20 }}>{s.icon}</div>
@@ -240,6 +242,7 @@ export default function LandingPage() {
 
       {/* Stats */}
       <section
+        className="landing-stats"
         style={{
           padding: '40px 48px',
           borderTop: '1px solid var(--border)',
@@ -252,7 +255,7 @@ export default function LandingPage() {
         }}
       >
         {[
-          { value: '2x', label: 'Average Profit Increase' },
+          { value: '5+', label: 'Intelligence Engines Built In' },
           { value: '100%', label: 'Data Owned by You' },
           { value: '<1min', label: 'Setup Time' },
         ].map((stat) => (
@@ -421,6 +424,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer
+        className="landing-footer"
         style={{
           padding: '28px 48px',
           borderTop: '1px solid var(--border)',
@@ -436,7 +440,7 @@ export default function LandingPage() {
           <span style={{ fontWeight: 700, fontSize: 15 }}>Sellytics</span>
         </div>
         <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-          © 2025 Sellytics. Built for e-commerce sellers.
+          © 2026 Sellytics. Built for e-commerce sellers.
         </span>
       </footer>
     </main>

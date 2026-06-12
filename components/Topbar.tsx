@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import NotificationBell from './NotificationBell';
+import TopbarMobileToggle from './TopbarMobileToggle';
 import type { Insight } from '@/lib/insights';
 
 interface TopbarProps {
@@ -19,6 +20,7 @@ export default async function Topbar({ title, subtitle, insights = [] }: TopbarP
 
   return (
     <header
+      className="topbar-header"
       style={{
         height: 64,
         display: 'flex',
@@ -33,11 +35,15 @@ export default async function Topbar({ title, subtitle, insights = [] }: TopbarP
         zIndex: 20,
       }}
     >
-      <div>
-        <h1 style={{ fontSize: 18, fontWeight: 700 }}>{title}</h1>
-        {subtitle && (
-          <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</p>
-        )}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        {/* Hamburger — only visible on mobile via CSS */}
+        <TopbarMobileToggle />
+        <div>
+          <h1 style={{ fontSize: 18, fontWeight: 700 }}>{title}</h1>
+          {subtitle && (
+            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</p>
+          )}
+        </div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -56,11 +62,13 @@ export default async function Topbar({ title, subtitle, insights = [] }: TopbarP
               fontSize: 14,
               fontWeight: 700,
               color: 'white',
+              flexShrink: 0,
             }}
           >
             {emailInitial}
           </div>
-          <div>
+          {/* Hidden on mobile via CSS */}
+          <div className="topbar-email-display">
             <div style={{ fontSize: 13, fontWeight: 600 }}>
               {emailDisplay.split('@')[0]}
             </div>

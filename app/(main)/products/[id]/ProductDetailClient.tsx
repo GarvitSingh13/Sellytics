@@ -162,7 +162,7 @@ export default function ProductDetailClient({ product, calculations }: { product
 
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="4 4" stroke="rgba(124,58,237,0.12)" vertical={false} background={false} />
+                <CartesianGrid strokeDasharray="4 4" stroke="rgba(124,58,237,0.12)" vertical={false} />
                 <XAxis dataKey="date" tick={{ fill: 'rgba(161,161,170,0.7)', fontSize: 11 }} axisLine={{ stroke: 'rgba(124,58,237,0.15)' }} tickLine={false} />
                 <YAxis tick={{ fill: 'rgba(161,161,170,0.7)', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} width={55} />
                 <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'rgba(168,85,247,0.3)', strokeWidth: 1.5 }} />
